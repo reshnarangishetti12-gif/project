@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Adaptive Learning Platform</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #eef2f5;
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            background-color: #4a90e2;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 24px;
+            border-radius: 8px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        input, button, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            font-size: 16px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background-color: #4a90e2;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #357ab8;
+        }
+
+        .recommendation {
+            background: #f0f8ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>Adaptive Learning Platform</header>
+
+    <div class="container">
+        <h2>Upload Study Document</h2>
+        <textarea id="docContent" placeholder="Paste your study document text here..."></textarea>
+
+        <h2>Your Study Preferences</h2>
+        <input type="text" id="studyGoals" placeholder="Example: Improve math skills" />
+
+        <button onclick="generateRecommendation()">Get AI Study Recommendation</button>
+
+        <div class="recommendation" id="recommendationArea">
+            <!-- Recommendation will appear here -->
+        </div>
+    </div>
+
+    <script>
+        function generateRecommendation() {
+            const docText = document.getElementById('docContent').value.trim();
+            const goals = document.getElementById('studyGoals').value.trim();
+            const recommendationDiv = document.getElementById('recommendationArea');
+
+            if (!docText || !goals) {
+                recommendationDiv.innerHTML = "<strong>Please enter both the document text and your study goals.</strong>";
+                return;
+            }
+
+            // Simple mock recommendation logic (replace with real AI logic in a real solution)
+            recommendationDiv.innerHTML = `
+                <h3>Recommended Study Plan</h3>
+                <p><strong>Based on your document and goals:</strong></p>
+                <ul>
+                    <li>Extract key concepts from document.</li>
+                    <li>Create flashcards for important definitions.</li>
+                    <li>Practice related exercises (focus on "${goals}").</li>
+                    <li>Review summary weekly.</li>
+                </ul>
+                <p><em>Note: This is a frontend mockup. Integrate real backend AI for advanced recommendations.</em></p>
+            `;
+        }
+    </script>
+
+</body>
+
+</html>
